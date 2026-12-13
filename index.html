@@ -3903,6 +3903,33 @@ html.no-docs .ft-docs{display:none}
 }
 
 .btn .ic{width:20px;height:20px;flex:none}
+
+/* правки 13.12, вечер: адрес и карточки метода на телефоне */
+.v-where-e__adr b.n{font:inherit;color:var(--neon)}
+@media (max-width:760px){
+  .ms-stack{gap:18px;padding-bottom:0}
+  .ms-c{position:relative;top:auto;transform:none!important;will-change:auto;box-shadow:0 18px 40px -28px rgba(11,31,20,.45),inset 0 0 0 1.5px var(--line)}
+  .ms-c::after{display:none}
+}
+@media (max-width:760px){html{scroll-padding-top:64px}}
+
+/* форма обратного звонка (13.12, вечер) */
+.v-signup-a .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.v-signup-a .lab .opt,.v-signup-a .opt{font-style:normal;font-weight:500;letter-spacing:0;text-transform:none;opacity:.7;margin-left:6px}
+.v-signup-a .tk-note{margin:-4px 0 0;font-size:13px;line-height:1.45;color:var(--ink-mut)}
+.v-signup-a .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--neon)}
+.btn.busy{opacity:.7;pointer-events:none}
+.btn.busy .lbl,.btn.busy>span{opacity:.6}
+.v-signup-a [data-submit] .lbl span{display:inline}
+.qsub{margin:-6px 0 18px;color:var(--muted);font-size:15px;line-height:1.45}
+.qalt{margin:16px 0 0;font-size:14.5px;color:var(--muted)}
+.qalt a{color:var(--neon);font-weight:700;text-decoration:none;white-space:nowrap}
+@media (max-width:640px){
+  .v-signup-a .tk-top b{font-size:calc(26px * var(--ds))}
+  .v-signup-a .chips{gap:8px}
+  .v-signup-a .chip{padding:10px 14px}
+  .v-signup-a [data-submit]{width:100%}
+}
 </style>
 <script>
 /* Настройки сайта. Пустое значение = элемент на сайте скрыт: никаких кнопок, которые никуда не ведут.
@@ -4326,7 +4353,7 @@ window.FB_CFG = {phone: '+79932507274', wa: '', tg: '', max: '', lead: '', polic
     <div class="v-where-e__grid">
       <div>
         <h2 class="v-where-e__k" id="vwe-h">Где занимаемся: Северное Измайлово</h2>
-        <p class="v-where-e__adr"><span>Сиреневый бульвар,</span><span class="n">35</span></p>
+        <p class="v-where-e__adr"><span>Сиреневый</span><span>бульвар,&nbsp;<b class="n">35</b></span></p>
         <p class="v-where-e__sub">В холодное время года тренируемся в спортзале школы&nbsp;№2200, в тёплое на футбольном поле той же школы. Москва, ВАО, район Северное Измайлово.</p>
       </div>
       <div class="v-where-e__dial" data-r>
@@ -4484,29 +4511,33 @@ window.FB_CFG = {phone: '+79932507274', wa: '', tg: '', max: '', lead: '', polic
     <div class="intro">
       <span class="tag">Запись</span>
       <h2 class="ttl" id="sa-t">Билет на первую тренировку</h2>
-      <p class="if-lead">Вход бесплатный. Заполните билет, и мы перезвоним в рабочее время и подберём группу по возрасту.</p>
+      <p class="if-lead">Первая тренировка бесплатная. Оставьте телефон: администратор перезвонит в рабочее время, подберёт группу по возрасту и время пробной тренировки.</p>
       <p class="if-nolead">Вход бесплатный. Выберите возраст ребёнка, возьмите билет и позвоните нам: подберём группу и удобное время.</p>
-      <div class="alt alt-tel"><span>Удобнее сразу позвонить?</span><a class="ask-tel" href="tel:+79932507274">+7&nbsp;(993)&nbsp;250-72-74</a></div>
+      <div class="alt alt-tel"><span>Или позвоните сами:</span><a class="ask-tel" href="tel:+79932507274">+7&nbsp;(993)&nbsp;250-72-74</a></div>
       <div class="alt alt-msg"><span>Удобнее написать?</span><a class="msg-b ms-wa lg" href="#" aria-label="Написать в WhatsApp" data-icon="wa"></a><a class="msg-b ms-tg lg" href="#" aria-label="Написать в Telegram" data-icon="tg"></a><a class="msg-b ms-max lg" href="#" aria-label="Написать в MAX" data-icon="max"></a></div>
     </div>
     <form class="tk light" data-sf novalidate aria-labelledby="sa-t">
       <div class="tk-m">
         <div data-fields style="display:grid;gap:16px">
-          <div class="tk-top"><b>Пригласительный</b><span>Вход свободный</span></div>
+          <div class="tk-top"><b class="if-lead">Перезвоните мне</b><b class="if-nolead">Пригласительный</b><span>Вход свободный</span></div>
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" data-hp>
           <div class="row2" data-lead>
             <div class="fld"><label class="lab" for="sa-name">Имя родителя</label><input class="inp" id="sa-name" data-f="name" type="text" autocomplete="name" placeholder="Например, Анна" aria-describedby="sa-en"><p class="err" id="sa-en">Укажите, как к вам обращаться</p></div>
             <div class="fld"><label class="lab" for="sa-phone">Телефон</label><input class="inp" id="sa-phone" data-f="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" aria-describedby="sa-ep"><p class="err" id="sa-ep">Введите номер полностью: +7 и 10 цифр</p></div>
           </div>
-          <div class="fld"><span class="lab" id="sa-al">Сектор: возраст ребёнка</span><div class="chips" role="group" aria-labelledby="sa-al"><button type="button" class="chip" data-age="4–6" aria-pressed="false">4–6 лет</button><button type="button" class="chip" data-age="7–8" aria-pressed="false">7–8 лет</button><button type="button" class="chip" data-age="9–10" aria-pressed="false">9–10 лет</button><button type="button" class="chip" data-age="11–12" aria-pressed="false">11–12 лет, набор</button></div></div>
+          <div class="fld"><span class="lab" id="sa-al">Возраст ребёнка <i class="opt if-lead">необязательно</i></span><div class="chips" role="group" aria-labelledby="sa-al"><button type="button" class="chip" data-age="4–6" aria-pressed="false">4–6 лет</button><button type="button" class="chip" data-age="7–8" aria-pressed="false">7–8 лет</button><button type="button" class="chip" data-age="9–10" aria-pressed="false">9–10 лет</button><button type="button" class="chip" data-age="11–12" aria-pressed="false">11–12 лет</button></div></div>
+          <div class="fld" data-lead><span class="lab" id="sa-tl">Когда удобно звонить <i class="opt">необязательно</i></span><div class="chips" role="group" aria-labelledby="sa-tl"><button type="button" class="chip" data-when="днём" aria-pressed="false">Днём</button><button type="button" class="chip" data-when="вечером" aria-pressed="false">Вечером</button><button type="button" class="chip" data-when="в любое время" aria-pressed="false">В любое время</button></div></div>
           <div class="fld" data-lead><label class="ck"><input type="checkbox" id="sa-c" data-f="consent" aria-describedby="sa-ec"><span>Согласен на обработку персональных данных по <a href="#" data-doc="policy">политике конфиденциальности</a></span></label><p class="err" id="sa-ec">Нужно согласие, чтобы мы могли перезвонить</p></div>
-          <button class="btn btn-neon" type="submit">Получить бесплатный билет</button>
+          <button class="btn btn-neon" type="submit" data-submit>Перезвоните мне</button>
+          <p class="tk-note if-lead">Перезвоним в рабочее время. Номер нужен только для записи на тренировку.</p>
         </div>
         <div class="okx" data-ok hidden>
           <span class="stampok" aria-hidden="true">Ждём<br>на поле</span>
-          <h3 class="h3" tabindex="-1">Билет ваш<span data-name></span></h3>
-          <p class="if-lead" data-sent>Перезвоним в рабочее время, подберём группу и время. На тренировку возьмите форму, кроссовки для зала и воду. Мяч и манишки дадим.</p>
+          <h3 class="h3" tabindex="-1"><span class="if-lead" data-sent>Заявка принята</span><span data-fail hidden>Заявка не ушла</span><span class="if-nolead" data-call>Билет ваш</span><span data-name></span></h3>
+          <p class="if-lead" data-sent>Администратор перезвонит в рабочее время, подберёт группу и время пробной тренировки. На тренировку возьмите форму, кроссовки для зала и воду. Мяч и манишки дадим.</p>
+          <p data-fail hidden>Связь подвела, и заявка не отправилась. Позвоните нам, пожалуйста, или попробуйте ещё раз чуть позже.</p>
           <p class="if-nolead" data-call>Остался один шаг: позвоните администратору, он подберёт группу и время пробной тренировки. С собой возьмите форму, кроссовки для зала и воду. Мяч и манишки дадим.</p>
-          <a class="btn btn-dark if-nolead" data-call href="tel:+79932507274" aria-label="Позвонить: +7 993 250-72-74"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg><span class="nw">+7&nbsp;(993)&nbsp;250‑72‑74</span></a>
+          <a class="btn btn-dark if-nolead" data-call data-fail-show href="tel:+79932507274" aria-label="Позвонить: +7 993 250-72-74"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg><span class="nw">+7&nbsp;(993)&nbsp;250‑72‑74</span></a>
         </div>
       </div>
       <div class="tk-s" aria-hidden="true">
@@ -4547,9 +4578,11 @@ window.FB_CFG = {phone: '+79932507274', wa: '', tg: '', max: '', lead: '', polic
     </div>
     <div class="mstep" data-step="3">
       <h3>Куда перезвонить?</h3>
+      <p class="qsub">Администратор позвонит в рабочее время и подтвердит пробную тренировку.</p>
       <div class="form-in"><label class="f" id="qfName">Имя родителя<input type="text" id="qName" placeholder="Как к вам обращаться" autocomplete="name" aria-describedby="qeName"><span class="err" id="qeName">Укажите имя</span></label><label class="f" id="qfPhone">Телефон<input type="tel" id="qPhone" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" aria-describedby="qePhone"><span class="err" id="qePhone">Введите номер полностью</span></label></div>
       <label class="consent" id="qfConsent" style="margin-bottom:20px"><input type="checkbox" id="qConsent"> <span>Согласен на обработку персональных данных<span class="err">Нужно согласие</span></span></label>
-      <div class="mnav"><button class="mback" data-back>← Назад</button><button class="btn btn-neon" id="qSend">Записаться</button></div>
+      <div class="mnav"><button class="mback" data-back>← Назад</button><button class="btn btn-neon" id="qSend">Перезвоните мне</button></div>
+      <p class="qalt">Или позвоните сами: <a href="tel:+79932507274">+7&nbsp;(993)&nbsp;250‑72‑74</a></p>
     </div>
     <div class="mstep" data-step="4">
       <svg width="60" height="60" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2EF07F"/><path d="M19 33l9 9 17-19" stroke="#03190C" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -4665,8 +4698,10 @@ window.FB_CFG = {phone: '+79932507274', wa: '', tg: '', max: '', lead: '', polic
   window.FB_send = function(data){
     if (!CFG.lead) return Promise.resolve(false);
     data.page = location.href; data.source = 'futbi-site';
-    return fetch(CFG.lead, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)})
-      .then(function(r){ if (!r.ok) throw new Error(r.status); goal('lead'); return true; })
+    data._subject = 'ФУТБИ: заявка с сайта, перезвонить'; data._template = 'table'; data._captcha = 'false';
+    return fetch(CFG.lead, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function(t){ var j = {}; try { j = JSON.parse(t); } catch (e) {} if (j.success === false || j.success === 'false') throw new Error('rejected'); goal('lead'); return true; })
       .catch(function(){ return false; });
   };
   function finish(name, sent){
@@ -4678,7 +4713,8 @@ window.FB_CFG = {phone: '+79932507274', wa: '', tg: '', max: '', lead: '', polic
       res.appendChild(document.createTextNode(who + (g.wait ? 'записали вас в группу ' : 'подбираем группу: '))); res.appendChild(grp);
       res.appendChild(document.createTextNode(g.wait ? '. Позовём, как только соберётся команда.' : '. Перезвоним в рабочее время, предложим точное время и подтвердим пробную тренировку.'));
     } else {
-      $('#qDone').textContent = 'Группа подобрана';
+      $('#qDone').textContent = name ? 'Заявка не ушла' : 'Группа подобрана';
+      if (name) res.appendChild(document.createTextNode('Связь подвела, заявка не отправилась. '));
       res.appendChild(document.createTextNode(g.wait ? 'Группа ' : 'Ваша группа: ')); res.appendChild(grp);
       res.appendChild(document.createTextNode(g.wait ? ' собирается по наполняемости. Позвоните администратору: запишем вас и позовём первыми.' : '. Остался один шаг: позвоните администратору, он назовёт точное время и запишет на бесплатную пробную тренировку.'));
     }
@@ -4696,9 +4732,9 @@ window.FB_CFG = {phone: '+79932507274', wa: '', tg: '', max: '', lead: '', polic
     var name = $('#qName').value.trim(), ok = $('#qPhone').value.replace(/\D/g, '').length === 11;
     var bad = [setErr($('#qfName'), !name) && $('#qName'), setErr($('#qfPhone'), !ok) && $('#qPhone'), setErr($('#qfConsent'), !$('#qConsent').checked) && $('#qConsent')].filter(Boolean);
     if (bad.length) return bad[0].focus();
-    var btn = this; btn.disabled = true;
+    var btn = this; btn.disabled = true; btn.classList.add('busy');
     window.FB_send({name: name, phone: $('#qPhone').value, age: G[state.age].age, slot: state.slot ? state.slot.join(', ') : ''})
-      .then(function(sent){ btn.disabled = false; finish(name, sent); });
+      .then(function(sent){ btn.disabled = false; btn.classList.remove('busy'); finish(name, sent); });
   };
 })();
 
@@ -4748,7 +4784,14 @@ var FB_SAFE = (function(){
     };
     stage.querySelectorAll('[data-toggle]').forEach(b => b.addEventListener('click', () => { opener = b; set(!stage.classList.contains('menu-on')); }));
     stage.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => set(false)));
-    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); set(false); }));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href') || '';
+      e.preventDefault(); set(false);
+      const t = id.length > 1 && id[0] === '#' ? document.querySelector(id) : null;
+      if (t) setTimeout(() => { t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); history.replaceState(null, '', id); }, 40);
+    }));
+    // кнопка записи в меню: сначала закрыть меню, окно записи откроется своим обработчиком
+    menu.querySelectorAll('button.btn').forEach(b => b.addEventListener('click', () => set(false)));
     stage.addEventListener('keydown', e => { if (e.key === 'Escape' && stage.classList.contains('menu-on')) set(false); });
   });
 
@@ -4812,6 +4855,8 @@ var FB_SAFE = (function(){
   var loop = Array.prototype.slice.call(sec.querySelectorAll('.ms-loop li'));
   var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ticking = false;
+  // на телефоне карточки идут обычным списком: длинные карточки при прилипании наезжали друг на друга
+  function mob(){ return innerWidth <= 760; }
   function update(){
     ticking = false;
     var vh = innerHeight, active = 0;
@@ -4822,7 +4867,8 @@ var FB_SAFE = (function(){
         var r = next.getBoundingClientRect();
         p = Math.min(1, Math.max(0, 1 - (r.top - top) / (vh * .7)));
       }
-      if (!rm){ c.style.transform = 'scale(' + (1 - p * .07).toFixed(4) + ')'; c.style.setProperty('--dim', (p * .55).toFixed(3)); }
+      if (!rm && !mob()){ c.style.transform = 'scale(' + (1 - p * .07).toFixed(4) + ')'; c.style.setProperty('--dim', (p * .55).toFixed(3)); }
+      else { c.style.transform = ''; c.style.setProperty('--dim', 0); }
       if (c.getBoundingClientRect().top < vh * .55) active = i;
     });
     var cur = active >= 1 ? Math.min(active - 1, 3) : -1;
@@ -4832,7 +4878,7 @@ var FB_SAFE = (function(){
   // карточка прилипает, когда её низ дошёл до низа экрана: длинную сначала можно дочитать
   function tops(){
     var base = innerWidth > 960 ? 118 : 84, step = innerWidth > 960 ? 16 : 10;
-    cards.forEach(function(c, i){ var t = Math.min(base + i * step, innerHeight - c.offsetHeight - 16); c.style.top = t + 'px'; });
+    cards.forEach(function(c, i){ if (mob()){ c.style.top = ''; return; } var t = Math.min(base + i * step, innerHeight - c.offsetHeight - 16); c.style.top = t + 'px'; });
   }
   addEventListener('resize', function(){ tops(); update(); }); tops(); update();
   addEventListener('load', function(){ tops(); update(); });
@@ -5560,6 +5606,11 @@ var FB_SAFE = (function(){
       el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => { if (tried || el.closest('.invalid')) check(el); });
       el.addEventListener('blur', () => { if (tried) check(el); });
     });
+    if (!(window.FB_CFG || {}).lead) { const sb = form.querySelector('[data-submit]'); if (sb) { const l = sb.querySelector('.lbl'); (l || sb).textContent = 'Получить бесплатный билет'; } }
+    form.querySelectorAll('[data-when]').forEach(c => c.addEventListener('click', () => {
+      form.querySelectorAll('[data-when]').forEach(x => x.setAttribute('aria-pressed', String(x === c && x.getAttribute('aria-pressed') !== 'true')));
+      form.dataset.when = c.getAttribute('aria-pressed') === 'true' ? c.dataset.when : '';
+    }));
     form.querySelectorAll('[data-age]').forEach(c => c.addEventListener('click', () => {
       form.querySelectorAll('[data-age]').forEach(x => x.setAttribute('aria-pressed', String(x === c && x.getAttribute('aria-pressed') !== 'true')));
       form.dataset.age = c.getAttribute('aria-pressed') === 'true' ? c.dataset.age : '';
@@ -5570,11 +5621,29 @@ var FB_SAFE = (function(){
       const CFG = window.FB_CFG || {}, live = !!CFG.lead;
       const bad = live ? els.filter(el => !check(el)) : [];
       if (bad.length) { bad[0].focus(); return; }
-      const data = { name: live ? form.querySelector('[data-f="name"]').value.trim() : '', phone: live ? form.querySelector('[data-f="phone"]').value : '', age: form.dataset.age || '' };
+      const hp = form.querySelector('[data-hp]');
+      const data = { name: live ? form.querySelector('[data-f="name"]').value.trim() : '', phone: live ? form.querySelector('[data-f="phone"]').value : '', age: form.dataset.age || '', when: form.dataset.when || '' };
       const ok = form.querySelector('[data-ok]');
-      ok.querySelectorAll('[data-name]').forEach(s => s.textContent = data.name ? ', ' + data.name : '');
-      // заявка уходит на адрес из настроек; не ушла: показываем честный шаг «позвоните»
-      if (live && window.FB_send) window.FB_send(Object.assign({}, data)).then(sent => { if (!sent) { ok.querySelectorAll('[data-sent]').forEach(x => x.hidden = true); ok.querySelectorAll('[data-call]').forEach(x => x.classList.remove('if-nolead')); } });
+      const show = () => {
+        ok.querySelectorAll('[data-name]').forEach(s => s.textContent = data.name ? ', ' + data.name : '');
+        if ('keep' in form.dataset) { els.forEach(el => { if (el.type !== 'checkbox') el.readOnly = true; }); } else { form.querySelector('[data-fields]').hidden = true; }
+        ok.hidden = false; const h = ok.querySelector('[tabindex="-1"]'); if (h) h.focus();
+      };
+      if (!live) { show(); return; }
+      if (hp && hp.value) { show(); return; }
+      const btn = form.querySelector('[data-submit]'); btn.disabled = true; btn.classList.add('busy');
+      // заявка уходит на адрес из настроек; не ушла: честно говорим и даём номер
+      window.FB_send(Object.assign({}, data)).then(sent => {
+        btn.disabled = false; btn.classList.remove('busy');
+        if (!sent) {
+          ok.querySelectorAll('[data-sent]').forEach(x => x.hidden = true);
+          ok.querySelectorAll('[data-fail]').forEach(x => x.hidden = false);
+          ok.querySelectorAll('[data-fail-show]').forEach(x => x.classList.remove('if-nolead'));
+          const st = ok.querySelector('.stampok'); if (st) st.hidden = true;
+        }
+        show();
+      });
+      return;
       if ('keep' in form.dataset) {
         els.forEach(el => { if (el.type !== 'checkbox') el.readOnly = true; });
         form.querySelectorAll('[data-age]').forEach(c => c.disabled = true);
