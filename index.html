@@ -3813,6 +3813,38 @@ img.mo.mo-in{clip-path:inset(0 0 0 0);transform:none;transition:clip-path 1.15s 
 
 @media (max-width:900px){.v-founders-a .fa-shirt{order:0}.v-founders-a .fa-stage{max-width:280px}}
 .v-founders-a .s-name{font-size:27px}
+
+/* метод: четыре шага как дорожка с номерами (13.12) */
+.ms-loop{counter-reset:st;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:36px 0 0;padding:0;list-style:none;max-width:460px}
+.ms-loop li{counter-increment:st;position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;border:0;border-radius:0;background:none;text-align:center;font:600 14.5px/1.15 var(--f-text);color:var(--muted)}
+.ms-loop li::before{content:counter(st);position:relative;z-index:1;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg-0);font:var(--d-w) 16px/1 var(--f-display);color:var(--muted);transition:background .35s,border-color .35s,color .35s,transform .35s}
+.ms-loop li::after{content:"";position:absolute;top:20px;left:50%;width:100%;height:2px;background:var(--line);transition:background .35s}
+.ms-loop li:last-child::after{display:none}
+.ms-loop li.on,.ms-loop li.done{color:var(--chalk);background:none;border:0}
+.ms-loop li.on::before{background:var(--neon);border-color:var(--neon);color:var(--neon-ink);transform:scale(1.1)}
+.ms-loop li.done::before{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.ms-loop li.done::after{background:var(--pitch)}
+@media (max-width:420px){.ms-loop li{font-size:13.5px}.ms-loop li::before{width:38px;height:38px}.ms-loop li::after{top:18px}}
+
+/* фото главного тренера: крупнее и с оформлением (13.12) */
+.v-coaches-b__ph.has-photo{position:relative;border-radius:18px;background:radial-gradient(120% 80% at 50% 30%,#1d5a3a 0,#0c2a1b 70%);box-shadow:0 24px 60px -28px rgba(6,16,11,.55)}
+.v-coaches-b__ph.has-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--red) 0 33.3%,#fff 33.3% 66.6%,var(--pitch) 66.6%)}
+.v-coaches-b__ph .cb-lic{position:absolute;top:14px;left:14px;display:flex;flex-wrap:wrap;gap:6px}
+.v-coaches-b__ph .cb-lic i{font:700 11.5px/1 var(--f-text);font-style:normal;letter-spacing:.06em;background:var(--neon);color:var(--neon-ink);padding:7px 10px;border-radius:999px}
+.v-coaches-b__ph .cb-plate{position:absolute;left:0;right:0;bottom:6px;padding:56px 18px 16px;background:linear-gradient(180deg,rgba(6,16,11,0),rgba(6,16,11,.9));text-align:left;display:grid;gap:4px}
+.v-coaches-b__ph .cb-plate b{font:var(--d-w) calc(30px * var(--ds))/1.05 var(--f-display);letter-spacing:var(--d-ls);color:#fff;-webkit-text-stroke:0}
+.v-coaches-b__ph .cb-plate small{font:600 13px/1.3 var(--f-text);color:rgba(255,255,255,.82)}
+@media (max-width:760px){
+  .v-coaches-b__fig{display:block}
+  .v-coaches-b__ph.has-photo{width:100%;padding:0;aspect-ratio:4/5}
+  .v-coaches-b__ph .cb-plate b{font-size:calc(36px * var(--ds))}
+  .v-coaches-b__fig figcaption{margin-top:14px;font-size:15px}
+}
+.ms-loop li::before{border-color:color-mix(in srgb,var(--pitch) 55%,transparent);color:var(--pitch)}
+
+/* вратари: квадратное фото тренера вместо кружка (13.12) */
+.v-gk .gk-coach picture{flex:none;display:block;width:96px;height:96px}
+.v-gk .gk-coach img{width:96px;height:96px;aspect-ratio:1/1;border-radius:14px;object-fit:cover;object-position:50% 20%;background:radial-gradient(120% 90% at 50% 30%,#1d5a3a 0,#0c2a1b 75%);box-shadow:inset 0 0 0 1px var(--line)}
 </style>
 </head>
 <body>
@@ -4134,7 +4166,7 @@ img.mo.mo-in{clip-path:inset(0 0 0 0);transform:none;transition:clip-path 1.15s 
     <div class="v-coaches-b__mast"><b>Интервью с тренером</b><span>Тарас Павлюкевич, главный тренер ФУТБИ</span></div>
     <div class="v-coaches-b__grid">
       <figure class="v-coaches-b__fig">
-        <div class="v-coaches-b__ph has-photo"><picture><source srcset="assets/coaches/taras-pavlyukevich.webp" type="image/webp"><img src="assets/coaches/taras-pavlyukevich.png" alt="Тарас Павлюкевич, главный тренер детской футбольной школы ФУТБИ" width="450" height="600" loading="lazy"></picture></div>
+        <div class="v-coaches-b__ph has-photo"><picture><source srcset="assets/coaches/taras-pavlyukevich.webp" type="image/webp"><img src="assets/coaches/taras-pavlyukevich.png" alt="Тарас Павлюкевич, главный тренер детской футбольной школы ФУТБИ" width="450" height="600" loading="lazy"></picture><span class="cb-lic" aria-hidden="true"><i>A UEFA</i><i>A‑GK UEFA</i></span><span class="cb-plate" aria-hidden="true"><b>Тарас Павлюкевич</b><small>Главный тренер ФУТБИ</small></span></div>
         <figcaption><strong>Тарас Павлюкевич</strong>, главный тренер и автор методики ФУТБИ. Лицензии A&nbsp;UEFA и A‑GK&nbsp;UEFA (тренер вратарей), стаж 12 лет. Последние места работы: академии «Чертаново», «Динамо» и «Локомотив», где он тренирует вратарей команды 2011 года рождения.</figcaption>
       </figure>
       <article class="v-coaches-b__art">
@@ -4662,7 +4694,8 @@ var FB_SAFE = (function(){
       if (!rm){ c.style.transform = 'scale(' + (1 - p * .07).toFixed(4) + ')'; c.style.setProperty('--dim', (p * .55).toFixed(3)); }
       if (c.getBoundingClientRect().top < vh * .55) active = i;
     });
-    loop.forEach(function(li, i){ li.classList.toggle('on', active >= 1 && i === Math.min(active - 1, 3)); });
+    var cur = active >= 1 ? Math.min(active - 1, 3) : -1;
+    loop.forEach(function(li, i){ li.classList.toggle('on', i === cur); li.classList.toggle('done', i < cur); });
   }
   addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive: true});
   // карточка прилипает, когда её низ дошёл до низа экрана: длинную сначала можно дочитать
