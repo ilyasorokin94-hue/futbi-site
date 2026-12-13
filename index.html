@@ -3930,6 +3930,9 @@ html.no-docs .ft-docs{display:none}
   .v-signup-a .chip{padding:10px 14px}
   .v-signup-a [data-submit]{width:100%}
 }
+
+.v-founders-a .star{font-weight:800;color:var(--neon);white-space:nowrap}
+.v-founders-a .fa-note .star{display:inline;color:var(--neon)}
 </style>
 <script>
 /* Настройки сайта. Пустое значение = элемент на сайте скрыт: никаких кнопок, которые никуда не ведут.
@@ -4034,7 +4037,7 @@ window.FB_CFG = {phone: '+79932507274', wa: '', tg: '', max: '', lead: '', polic
       <p class="fa-lead">Ученики ФУТБИ вместе с родителями бесплатно посещают футбольные матчи клубов Российской Премьер-Лиги. Большой футбол на стадионе заряжает тренироваться лучше любых слов.</p>
       <ul class="ex-list">
         <li><b>Матчи РПЛ</b><span>бесплатные посещения для детей и родителей</span></li>
-        <li><b>Январь</b><span>розыгрыш футболки Алексея Батракова с автографом</span></li>
+        <li><b>Январь</b><span>розыгрыш футболки <strong class="star">Алексея&nbsp;Батракова</strong> с автографом</span></li>
         <li><b>Каждый месяц</b><span>розыгрыши футболок игроков</span></li>
       </ul>
       <button class="btn btn-neon" type="button">Записаться на бесплатную тренировку</button>
@@ -4049,7 +4052,7 @@ window.FB_CFG = {phone: '+79932507274', wa: '', tg: '', max: '', lead: '', polic
           <path class="s-sig" d="M122 300 C138 240 168 236 160 282 C154 318 140 330 150 300 C160 270 190 254 196 284 C200 304 204 312 214 290 C224 268 236 262 240 286 C243 304 252 306 262 288 C270 274 282 270 292 278"/>
           <path class="s-sig thin" d="M132 334 C180 322 236 320 286 326"/>
         </svg>
-        <p class="fa-note n1"><b>Январь</b>футболка Алексея Батракова с автографом</p>
+        <p class="fa-note n1"><b>Январь</b>футболка <strong class="star">Алексея&nbsp;Батракова</strong> с&nbsp;автографом</p>
         <p class="fa-note n2"><b>Каждый месяц</b>новый розыгрыш футболок игроков</p>
         <p class="fa-note n3"><b>Матчи РПЛ</b>бесплатно для детей и родителей</p>
       </div>
@@ -4788,7 +4791,13 @@ var FB_SAFE = (function(){
       const id = a.getAttribute('href') || '';
       e.preventDefault(); set(false);
       const t = id.length > 1 && id[0] === '#' ? document.querySelector(id) : null;
-      if (t) setTimeout(() => { t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); history.replaceState(null, '', id); }, 40);
+      if (t) setTimeout(() => {
+        t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); history.replaceState(null, '', id);
+        // картинки по пути догружаются и сдвигают страницу: доводим до места
+        let n = 0; const fix = () => { const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, d = t.getBoundingClientRect().top - pad;
+          if (Math.abs(d) > 6 && n++ < 4) { scrollBy({top: d, behavior: 'auto'}); setTimeout(fix, 350); } };
+        setTimeout(fix, 900);
+      }, 40);
     }));
     // кнопка записи в меню: сначала закрыть меню, окно записи откроется своим обработчиком
     menu.querySelectorAll('button.btn').forEach(b => b.addEventListener('click', () => set(false)));
