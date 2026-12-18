@@ -3934,9 +3934,11 @@ html.no-docs .ft-docs{display:none}
 /* правки 13.12, вечер: адрес и карточки метода на телефоне */
 .v-where-e__adr b.n{font:inherit;color:var(--neon)}
 @media (max-width:760px){
-  .ms-stack{gap:18px;padding-bottom:0}
-  .ms-c{position:relative;top:auto;transform:none!important;will-change:auto;box-shadow:0 18px 40px -28px rgba(11,31,20,.45),inset 0 0 0 1.5px var(--line)}
-  .ms-c::after{display:none}
+  /* 18.12: стопка с наложением. Карточка прилипает, когда дочитана до низа (над нижней кнопкой), затем пауза (gap) и наезжает следующая.
+     --h (высота карточки) ставит скрипт; svh не меняется, когда Safari прячет панель, поэтому карточки не прыгают */
+  .ms-stack{gap:14vh;gap:14svh;padding-bottom:0}
+  .ms-c{--bar:calc(88px + env(safe-area-inset-bottom));top:min(80px,calc(100vh - var(--h,0px) - var(--bar)));top:min(80px,calc(100svh - var(--h,0px) - var(--bar)))}
+  [data-theme] #method.pl-light .ms-c:nth-of-type(n){box-shadow:0 -16px 36px -20px rgba(11,31,20,.4),inset 0 0 0 1.5px var(--line)}
 }
 @media (max-width:760px){html{scroll-padding-top:64px}}
 
@@ -4177,7 +4179,7 @@ window.FB_CFG = {phone: '+79932507274', wa: '', tg: '', max: '', lead: '/lead.ph
           <div><h4>4–6 лет</h4><ul><li>Цветные ворота</li><li>Перейди реку</li><li>Открытые ворота</li><li>Футбольный фестиваль</li></ul></div>
           <div><h4>7–8 лет</h4><ul><li>Сохрани владение</li><li>Выиграй 1 на 1</li><li>Два против одного</li><li>Открой линию передачи</li></ul></div>
           <div><h4>9–10 лет</h4><ul><li>Посмотри до получения</li><li>Выход из-под давления</li><li>Давление и подстраховка</li><li>Создай преимущество</li></ul></div>
-          <div><h4>11–12 лет</h4><ul><li>Создай пространство</li><li>Взаимодействуй с партнёрами</li><li>Управляй темпом игры</li><li>Перестройся после потери мяча</li></ul></div>
+          <div><h4>11–12 лет</h4><ul><li>Создай пространство</li><li>Взаимо&shy;действуй с партнёрами</li><li>Управляй темпом игры</li><li>Перестройся после потери мяча</li></ul></div>
         </div>
         <button class="btn btn-neon" type="button">Записаться на бесплатную тренировку</button>
       </article>
@@ -4911,12 +4913,12 @@ var FB_SAFE = (function(){
   var loop = Array.prototype.slice.call(sec.querySelectorAll('.ms-loop li'));
   var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ticking = false;
-  // на телефоне карточки идут обычным списком: длинные карточки при прилипании наезжали друг на друга
+  // на телефоне та же стопка, но точка прилипания считается в CSS от высоты карточки (--h)
   function mob(){ return innerWidth <= 760; }
   var flat = false;
   function update(){
     ticking = false;
-    var vh = innerHeight, active = 0, fx = !rm && !mob();
+    var vh = innerHeight, active = 0, m = mob(), fx = !rm;
     // замеры одним проходом (без записи между ними, иначе браузер пересчитывает раскладку на каждой карточке)
     var rects = cards.map(function(c){ return c.getBoundingClientRect(); });
     var tops = fx ? cards.map(function(c){ return parseFloat(getComputedStyle(c).top) || 0; }) : null;
@@ -4924,7 +4926,10 @@ var FB_SAFE = (function(){
     if (fx){
       flat = false;
       cards.forEach(function(c, i){
-        var p = 0; if (cards[i + 1]) p = Math.min(1, Math.max(0, 1 - (rects[i + 1].top - tops[i + 1]) / (vh * .7)));
+        var p = 0, n = cards[i + 1];
+        // телефон: карточка уходит вглубь, пока следующая едет от нижней кнопки до шапки
+        if (n) p = Math.min(1, Math.max(0, m ? 1 - (rects[i + 1].top - 80) / (vh - 168) : 1 - (rects[i + 1].top - tops[i + 1]) / (vh * .7)));
+        c.style.transformOrigin = m ? '50% ' + Math.round(vh / 2 - tops[i]) + 'px' : '';
         c.style.transform = 'scale(' + (1 - p * .07).toFixed(4) + ')'; c.style.setProperty('--dim', (p * .55).toFixed(3));
       });
     } else if (!flat){ flat = true; cards.forEach(function(c){ c.style.transform = ''; c.style.setProperty('--dim', 0); }); }
@@ -4935,10 +4940,11 @@ var FB_SAFE = (function(){
   // карточка прилипает, когда её низ дошёл до низа экрана: длинную сначала можно дочитать
   function tops(){
     var base = innerWidth > 960 ? 118 : 84, step = innerWidth > 960 ? 16 : 10;
-    cards.forEach(function(c, i){ if (mob()){ c.style.top = ''; return; } var t = Math.min(base + i * step, innerHeight - c.offsetHeight - 16); c.style.top = t + 'px'; });
+    cards.forEach(function(c, i){ if (mob()){ c.style.top = ''; c.style.setProperty('--h', c.offsetHeight + 'px'); return; } var t = Math.min(base + i * step, innerHeight - c.offsetHeight - 16); c.style.top = t + 'px'; });
   }
   addEventListener('resize', function(){ tops(); update(); }); tops(); update();
   addEventListener('load', function(){ tops(); update(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ tops(); update(); });
   // полосы карты развития дорастают при появлении
   var bars = sec.querySelectorAll('.ms-bar i');
   if ('IntersectionObserver' in window && !rm){
