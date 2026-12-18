@@ -185,6 +185,7 @@
     }
     function show(tab) {
       tabs.forEach(t => { t.setAttribute('aria-selected', t === tab); t.tabIndex = t === tab ? 0 : -1; });
+      cta.dataset.quiz = tab.dataset.g; // сразу: кнопку могут нажать раньше, чем сменится билет
       if (calm) return fill(tab.dataset.g);
       ticket.classList.add('out'); setTimeout(() => { fill(tab.dataset.g); ticket.classList.remove('out'); }, 220);
     }
@@ -332,6 +333,7 @@
       const b = document.createElement('b'); b.textContent = (g.wait ? g.age + ' лет' : `${g.age} лет, ${state.slot}`).replace(/(\d)–(\d+) /, '$1\u2060–\u2060$2\u00a0');
       $('#qRes').replaceChildren(g.wait ? `${who}, записали вас в группу ` : `${who}, подбираем группу: `, b,
         g.wait ? '. Позовём, как только соберётся команда.' : '. Перезвоним в рабочее время, предложим точное время и подтвердим пробную тренировку.');
+      $('#qDone').textContent = g.wait ? 'Вы в списке группы' : 'Ура! До встречи на поле'; $('#qKit').hidden = g.wait;
       show(4);
     }
     $('#qSend').addEventListener('click', finish);

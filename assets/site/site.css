@@ -385,8 +385,12 @@ footer p{margin:0 0 8px}
 .v-training-c{overflow:hidden}
 .v-training-c{background:var(--bg-0)}
 .v-training-c .tc-hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:stretch}
-.v-training-c .tc-hero picture,.v-training-c .tc-hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 40%}
-.v-training-c .tc-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,11,.92) 0,rgba(6,16,11,.55) 42%,rgba(6,16,11,.2) 62%,rgba(6,16,11,.75) 100%),linear-gradient(0deg,rgba(6,16,11,.9) 0,transparent 45%)}
+.v-training-c .tc-hero picture,.v-training-c .tc-hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 30%}
+@media (min-width:1600px){
+  .v-training-c .tc-hero{min-height:min(86vh,900px)}
+  .v-training-c .tc-hero picture img{object-position:40% 14%}
+}
+.v-training-c .tc-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,11,.72) 0,rgba(6,16,11,.42) 40%,rgba(6,16,11,.05) 58%,rgba(6,16,11,.5) 100%),linear-gradient(0deg,rgba(6,16,11,.88) 0,transparent 50%)}
 .v-training-c .tc-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:end;width:100%;padding-top:clamp(56px,8vw,110px);padding-bottom:clamp(40px,5vw,64px)}
 .v-training-c .tc-in h2{max-width:11ch}
 .v-training-c .tc-in p.lead{margin:20px 0 0;color:var(--chalk);opacity:.9}
@@ -484,12 +488,13 @@ footer p{margin:0 0 8px}
 /* ===== Девочкам ===== */
 .v-girls-b{overflow:hidden;position:relative}
 .v-girls-b .crop{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-2)}
-.v-girls-b .crop img{position:absolute;top:0;left:-40%;width:200%;max-width:none;height:auto}
+.v-girls-b .crop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .v-girls-b{background:var(--bg-0)}
-.v-girls-b .gb-hero{position:relative;height:min(56vw,820px);min-height:520px}
-.v-girls-b .gb-hero>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.v-girls-b .gb-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(6,16,11,.95) 0,rgba(6,16,11,.82) 34%,rgba(6,16,11,0) 62%),linear-gradient(0deg,rgba(6,16,11,.7) 0,transparent 30%)}
-.v-girls-b .gb-stripe{position:absolute;left:-5%;right:-5%;bottom:13%;height:22px;background:var(--red);transform:rotate(-4deg);z-index:1;box-shadow:0 26px 0 -6px var(--pitch)}
+.v-girls-b .gb-hero{position:relative;height:min(56.25vw,900px);min-height:520px;overflow:hidden}
+.v-girls-b .gb-hero>picture img{position:absolute;top:0;left:50%;height:100%;width:auto;max-width:none;aspect-ratio:16/9;transform:translateX(-50%)}
+@media (min-width:1601px){.v-girls-b .gb-hero>picture img{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 4%,rgba(0,0,0,.6) 11%,#000 18%,#000 72%,rgba(0,0,0,.3) 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 4%,rgba(0,0,0,.6) 11%,#000 18%,#000 72%,rgba(0,0,0,.3) 92%,transparent 100%)}}
+.v-girls-b .gb-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(6,16,11,.86) 0,rgba(6,16,11,.66) 36%,rgba(6,16,11,0) 60%),linear-gradient(0deg,rgba(6,16,11,.55) 0,transparent 22%)}
+.v-girls-b .gb-stripe{position:absolute;left:-5%;right:-5%;bottom:1.5%;height:22px;background:var(--red);transform:rotate(-4deg);z-index:1;box-shadow:0 26px 0 -6px var(--pitch)}
 .v-girls-b .gb-in{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:flex-end}
 .v-girls-b .gb-txt{width:min(470px,42%)}
 .v-girls-b h2{margin:0 0 20px;font:var(--d-w) calc(clamp(56px,7.6vw,124px) * var(--ds))/max(.98,var(--lhmin)) var(--f-display);text-transform:var(--d-tt);letter-spacing:var(--d-ls)}
@@ -498,6 +503,12 @@ footer p{margin:0 0 8px}
 .v-girls-b .gb-txt p.mut{color:var(--muted);font-size:16px}
 .v-girls-b .gb-txt .btn{margin-top:14px}
 .v-girls-b .gb-mob{display:none}
+@media (min-width:861px) and (max-width:1200px){
+  .v-girls-b h2{font-size:calc(6.4vw * var(--ds));margin-bottom:14px}
+  .v-girls-b .gb-txt p{font-size:17px;margin-bottom:10px}
+  .v-girls-b .gb-in{padding-bottom:34px}
+  .v-girls-b .gb-stripe{height:16px;transform:rotate(-2.4deg)}
+}
 @media (max-width:860px){
   .v-girls-b .gb-hero{height:auto;min-height:0}
   .v-girls-b .gb-hero>picture{display:none}
@@ -956,7 +967,6 @@ html.no-docs .ft-docs{display:none}
 @media (max-width:760px){
   .v-hero-a .va-in{padding-top:132px}
   .v-hero-a .va-sub{margin-top:14px}
-  .v-girls-b .crop img{top:-13%}
   .v-coaches-b__qa .q{position:relative;margin:0;padding:16px 40px 16px 0;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent);cursor:pointer}
   .v-coaches-b__qa .q:first-child{margin-top:0}
   .v-coaches-b__qa .q::after{content:"+";position:absolute;right:4px;top:12px;font:400 28px/1 var(--f-text);color:var(--pitch);transition:transform .25s}
@@ -1029,3 +1039,6 @@ p,figcaption,.va-out{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){#hero h1{animation:none}}
 /* ===== окно записи на телефоне: «Назад» и главная кнопка в одну строку ===== */
 @media (max-width:520px){#quiz .mnav .btn{padding-inline:20px;min-width:0}#qSend{flex:1}#qSend .ballw{display:none}}
+
+/* Заголовок получает фокус после отправки формы: рамка нужна только элементам управления */
+h3[tabindex="-1"]:focus{outline:none}
