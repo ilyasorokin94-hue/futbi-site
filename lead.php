@@ -104,11 +104,12 @@ function toSheet(array $cfg, array $l): bool {
     if (empty($cfg['sheet_url'])) return true;
     return post($cfg['sheet_url'], json_encode($l, JSON_UNESCAPED_UNICODE), 'text/plain;charset=utf-8');
 }
-// чат для заявок: из конфига, иначе найденный ранее, иначе ищем группу, куда добавили бота (getUpdates)
+// чат для заявок: новый id после перехода группы в супергруппу (tg-chat.txt), иначе из конфига,
+// иначе ищем группу, куда добавили бота (getUpdates)
 function tgChat(array $cfg, string $base): string {
-    if (!empty($cfg['tg_chat'])) return (string)$cfg['tg_chat'];
     $f = "$base/tg-chat.txt";
-    if (is_file($f)) return trim((string)file_get_contents($f));
+    if (is_file($f) && ($saved = trim((string)file_get_contents($f))) !== '') return $saved;
+    if (!empty($cfg['tg_chat'])) return (string)$cfg['tg_chat'];
     if (empty($cfg['tg_token'])) return '';
     $ch = curl_init('https://api.telegram.org/bot' . $cfg['tg_token'] . '/getUpdates');
     curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6]);
@@ -137,8 +138,23 @@ function toTelegram(array $cfg, array $l): bool {
         $l['slot'] ? 'Группа / время: ' . $e($l['slot']) : '',
         'Перезвонить и записать на бесплатную пробную.',
     ]));
-    $body = json_encode(['chat_id' => $cfg['tg_chat'], 'text' => $text, 'parse_mode' => 'HTML', 'disable_web_page_preview' => true], JSON_UNESCAPED_UNICODE);
-    return post('https://api.telegram.org/bot' . $cfg['tg_token'] . '/sendMessage', $body, 'application/json', 6);
+    $chat = $cfg['tg_chat'];
+    for ($try = 0; $try < 2; $try++) {
+        $body = json_encode(['chat_id' => $chat, 'text' => $text, 'parse_mode' => 'HTML', 'disable_web_page_preview' => true], JSON_UNESCAPED_UNICODE);
+        $ch = curl_init('https://api.telegram.org/bot' . $cfg['tg_token'] . '/sendMessage');
+        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
+            CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6, CURLOPT_CONNECTTIMEOUT => 4]);
+        $r = json_decode((string)curl_exec($ch), true);
+        curl_close($ch);
+        if (($r['ok'] ?? false) === true) return true;
+        // группа стала супергруппой: Telegram сообщает новый id, запоминаем его и повторяем
+        $to = $r['parameters']['migrate_to_chat_id'] ?? null;
+        if (!$to) return false;
+        $chat = (string)$to;
+        $f = $GLOBALS['base'] . '/tg-chat.txt';
+        file_put_contents($f, $chat, LOCK_EX); @chmod($f, 0600);
+    }
+    return false;
 }
 
 $queueFile = "$base/queue.jsonl";
