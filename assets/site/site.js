@@ -207,7 +207,7 @@
     });
   })();
 
-  /* ===== Интервью: на телефоне ответы раскрываются по нажатию, первый открыт ===== */
+  /* ===== Вопросы тренерам: на телефоне ответы раскрываются по нажатию, первый открыт ===== */
   (() => {
     const mq = matchMedia('(max-width:760px)'), qs = $$('.v-coaches-b__qa .q');
     const set = (q, open) => { q.setAttribute('aria-expanded', open); q.nextElementSibling.classList.toggle('shut', !open); };
