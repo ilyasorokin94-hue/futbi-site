@@ -1,22 +1,38 @@
 AddDefaultCharset UTF-8
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
 <IfModule mod_mime.c>
   AddType image/webp .webp
+  AddType image/avif .avif
   AddType image/svg+xml .svg
+  AddType font/woff2 .woff2
+  AddType text/javascript .js
 </IfModule>
+
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml text/plain application/xml
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml text/plain application/xml
 </IfModule>
+
+# css и js меняют адрес (?v=...) при каждой правке, поэтому хранятся год; страница всегда свежая
 <IfModule mod_expires.c>
   ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/avif "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
-# После выпуска SSL-сертификата раскомментировать: всё на https://footbee.ru
-#RewriteEngine On
-#RewriteCond %{HTTPS} off [OR]
-#RewriteCond %{HTTP_HOST} !^footbee\.ru$ [NC]
-#RewriteRule ^(.*)$ https://footbee.ru/$1 [R=301,L]
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# http → https и www → без www делает панель хостинга

@@ -4,9 +4,11 @@
  * 1) проверка: метод, источник (Origin/Referer), размер, ловушка для ботов, время заполнения, телефон, частота;
  * 2) запись заявки на хостинге (вне www): ~/.futbi/leads/ГГГГ-ММ.jsonl;
  * 3) копии: таблица и Telegram, адреса и ключи только в ~/.futbi/lead-config.php (вне www).
- * Неотправленные копии ждут в очереди и уходят со следующей заявкой.
+ * Копия сначала попадает в очередь ~/.futbi/queue.jsonl и вычёркивается после отправки, поэтому сбой связи её не теряет:
+ * неотправленное уходит со следующей заявкой. Ответ родителю не ждёт копий, если сервер это умеет (PHP-FPM).
  */
 declare(strict_types=1);
+ini_set('display_errors', '0'); // предупреждения PHP не должны попасть в ответ сайту
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -75,18 +77,20 @@ $lead = [
     'ip' => $ipHash,
 ];
 
-// повтор того же номера за 2 минуты: не дублируем
+// повтор того же номера за 2 минуты: не дублируем (отметка ставится только после успешной записи)
 $dupFile = "$base/rl/p" . substr(hash('sha256', $digits), 0, 16);
 if (is_file($dupFile) && $now - (int)filemtime($dupFile) < 120) out(200, ['success' => true]);
-@touch($dupFile);
+// отметки частоты старше суток не храним
+if (random_int(1, 20) === 1) foreach (glob("$base/rl/*") ?: [] as $f) if ((int)@filemtime($f) < $now - 86400) @unlink($f);
 
 // 1. запись на хостинге — главное хранилище
 $file = "$base/leads/" . date('Y-m') . '.jsonl';
 $isNew = !is_file($file);
-if (file_put_contents($file, json_encode($lead, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX) === false) {
+if (@file_put_contents($file, json_encode($lead, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX) === false) {
     out(500, ['success' => false]);
 }
 if ($isNew) @chmod($file, 0600);
+@touch($dupFile);
 
 // 2. копии в таблицу и Telegram; что не ушло — в очередь
 function post(string $url, string $body, string $type, int $timeout = 8): bool {
@@ -157,22 +161,51 @@ function toTelegram(array $cfg, array $l): bool {
     return false;
 }
 
-$queueFile = "$base/queue.jsonl";
-$queue = [];
-if (is_file($queueFile)) {
-    foreach (file($queueFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+// очередь меняется только под замком: заявки, пришедшие одновременно, не затирают друг друга
+function queue(string $file, callable $change): array {
+    $h = fopen($file, 'c+');
+    if (!$h) return [];
+    flock($h, LOCK_EX);
+    $items = [];
+    while (($line = fgets($h)) !== false) {
         $q = json_decode($line, true);
-        if (is_array($q)) $queue[] = $q;
+        if (is_array($q) && isset($q['lead']['id'])) $items[$q['lead']['id']] = $q;
     }
+    $items = $change($items);
+    ftruncate($h, 0);
+    rewind($h);
+    foreach ($items as $q) fwrite($h, json_encode($q, JSON_UNESCAPED_UNICODE) . "\n");
+    fflush($h);
+    flock($h, LOCK_UN);
+    fclose($h);
+    @chmod($file, 0600);
+    return $items;
 }
-$queue[] = ['lead' => $lead, 'sheet' => false, 'tg' => false];
-$left = [];
-foreach (array_slice($queue, -20) as $i => $q) {
+$queueFile = "$base/queue.jsonl";
+queue($queueFile, fn($all) => $all + [$lead['id'] => ['lead' => $lead, 'sheet' => false, 'tg' => false]]);
+
+// заявка сохранена: отвечаем сразу, копии отправляем после ответа
+$budget = 8;
+if (function_exists('fastcgi_finish_request')) {
+    echo json_encode(['success' => true]);
+    fastcgi_finish_request();
+    $budget = 40;
+}
+ignore_user_abort(true);
+
+// отправляет один процесс за раз; сначала свежая заявка, затем застрявшие, пока есть время
+$one = fopen("$base/queue.lock", 'c');
+if ($one) flock($one, LOCK_EX);
+$start = microtime(true);
+foreach (array_reverse(queue($queueFile, fn($all) => $all), true) as $id => $q) {
+    if (microtime(true) - $start > $budget) break;
     if (!$q['sheet']) $q['sheet'] = toSheet($cfg, $q['lead']);
     if (!$q['tg']) $q['tg'] = toTelegram($cfg, $q['lead']);
-    if (!$q['sheet'] || !$q['tg']) $left[] = json_encode($q, JSON_UNESCAPED_UNICODE);
+    queue($queueFile, function ($all) use ($id, $q) {
+        if ($q['sheet'] && $q['tg']) unset($all[$id]); else $all[$id] = $q;
+        return $all;
+    });
 }
-file_put_contents($queueFile, $left ? implode("\n", $left) . "\n" : '', LOCK_EX);
-@chmod($queueFile, 0600);
+if ($one) { flock($one, LOCK_UN); fclose($one); }
 
-out(200, ['success' => true]);
+if ($budget === 8) out(200, ['success' => true]);
