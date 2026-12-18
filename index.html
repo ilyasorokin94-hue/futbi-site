@@ -3991,10 +3991,10 @@ html.no-docs .ft-docs{display:none}
 <script>
 /* Настройки сайта. Пустое значение = элемент на сайте скрыт: никаких кнопок, которые никуда не ведут.
    wa/tg/max: ссылки на чаты (https://wa.me/7XXXXXXXXXX, https://t.me/имя, ссылка MAX);
-   lead: адрес веб-приложения Google Apps Script (POST, тело JSON: name, phone, age, slot/when, page), оно пишет заявку в таблицу и дублирует в Telegram. Пока пусто, формы ведут к звонку;
+   lead: обработчик заявок на своём хостинге (/lead.php: сохраняет заявку на сервере, копии в таблицу и Telegram настраиваются только на сервере). Пусто = формы ведут к звонку;
    policy/offer: ссылки на политику обработки персональных данных и договор-оферту; req: реквизиты ИП одной строкой;
    metrika: номер счётчика Яндекс Метрики (цели lead, call, msg). */
-window.FB_CFG = {phone: '+79932507274', wa: '', tg: '', max: '', lead: '', policy: '', offer: '', req: '', metrika: '115194535'};
+window.FB_CFG = {phone: '+79932507274', wa: '', tg: '', max: '', lead: '/lead.php', policy: '', offer: '', req: '', metrika: '115194535'};
 (function(c, h){
   ['wa', 'tg', 'max'].forEach(function(k){ if (!c[k]) h.classList.add('no-' + k); });
   if (!c.wa && !c.tg && !c.max) h.classList.add('no-msg');
@@ -4748,8 +4748,7 @@ window.FB_CFG = {phone: '+79932507274', wa: '', tg: '', max: '', lead: '', polic
   // заявка уходит на CFG.lead; если адреса нет или отправка не удалась, честно ведём к звонку
   window.FB_send = function(data){
     if (!CFG.lead) return Promise.resolve(false);
-    data.page = location.href; data.source = 'futbi-site';
-    // text/plain: «простой» запрос без предварительного CORS, его принимает Google Apps Script (e.postData.contents)
+    data.page = location.href; data.source = 'futbi-site'; data._t = Math.round(performance.now());
     return fetch(CFG.lead, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)})
       .then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function(t){ var j = {}; try { j = JSON.parse(t); } catch (e) {} if (j.success === false || j.success === 'false') throw new Error('rejected'); goal('lead'); return true; })
